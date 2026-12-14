@@ -1,44 +1,28 @@
-// COUNTER
-const counters = document.querySelectorAll('.counter');
+const toggle = document.querySelector("#nav-toggle");
+const links = document.querySelector("#nav-links");
+const year = document.querySelector("#year");
 
-counters.forEach(counter => {
-    const update = () => {
-        const target = +counter.getAttribute('data-target');
-        const count = +counter.innerText;
+if (toggle && links) {
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    links.classList.toggle("open", !expanded);
+  });
 
-        const speed = target / 100;
+  links.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLAnchorElement) {
+      toggle.setAttribute("aria-expanded", "false");
+      links.classList.remove("open");
+    }
+  });
 
-        if (count < target) {
-            counter.innerText = Math.ceil(count + speed);
-            setTimeout(update, 20);
-        } else {
-            counter.innerText = target + "+";
-        }
-    };
-    update();
-});
-
-// PARTICLES BACKGROUND
-particlesJS("particles-js", {
-  particles: {
-    number: { value: 80 },
-    size: { value: 3 },
-    move: { speed: 2 },
-    line_linked: { enable: true },
-  }
-});
-const text = "AI Automation Engineer | Full Stack Developer | DSA Specialist";
-let i = 0;
-
-function typingEffect() {
-  if (i < text.length) {
-    document.getElementById("typing").innerHTML += text.charAt(i);
-    i++;
-    setTimeout(typingEffect, 40);
-  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      toggle.setAttribute("aria-expanded", "false");
+      links.classList.remove("open");
+      toggle.focus();
+    }
+  });
 }
 
-typingEffect();
-ScrollReveal().reveal('.card', { delay: 200, origin: 'bottom', distance: '50px' });
-ScrollReveal().reveal('.project-card', { delay: 300, origin: 'left' });
-ScrollReveal().reveal('.skill', { delay: 200, origin: 'right' });
+if (year) year.textContent = String(new Date().getFullYear());

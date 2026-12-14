@@ -1,20 +1,19 @@
+# Deemu Harish Kumar — Portfolio
 
-# 🚀 AI Portfolio - Harish
+A responsive, static portfolio introducing my CSE (AI & ML) studies and selected learning projects. The page lists only projects present in my public repositories and avoids unverified scores, contribution totals, and private activity data.
 
-## 🔥 Features
-- AI Voice Introduction
-- Futuristic UI
-- Projects Showcase
-- Skill Graphs
-- Certifications
+## Preview locally
 
-## 🧠 Tech Stack
-HTML, CSS, JavaScript
+Open `index.html` in a browser. No build step or API key is required. The weather project linked from this page uses Open-Meteo separately.
 
-## 🌐 Live
-https://yourusername.github.io/portfolio
+## Files
 
-## 📌 Highlights
-- 360+ DSA Problems Solved
-- Target 700+
-- 200+ GitHub Contributions
+- `index.html` — semantic page content
+- `style.css` — responsive layout and visual styles
+- `script.js` — accessible mobile navigation enhancement
+
+## Links
+
+- [GitHub profile](https://github.com/deemu-123)
+- [LinkedIn](https://www.linkedin.com/in/harish-deemu-396254332/)
+- [Email](mailto:harishdeemu@gmail.com)
